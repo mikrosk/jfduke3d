@@ -55,6 +55,12 @@ void setpal(struct player_struct *p)
 void fadepal(int r, int g, int b, int start, int end, int step)
 {
 	if (POLYMOST_RENDERMODE_POLYGL()) return;
+	// Show what was drawn right before the fade, with the fade's first
+	// palette: palto() doesn't flip when the palette shows by itself.
+	if (!paletteneedsframe()) {
+		setpalettefade(r,g,b,start);
+		nextpage();
+	}
 	if (step > 0) for (; start < end; start += step) palto(r,g,b,start);
 	else for (; start >= end; start += step) palto(r,g,b,start);
 }
