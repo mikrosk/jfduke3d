@@ -487,8 +487,8 @@ void vscrn(void)
 
      setview(x1,y1,x2-1,y2-1);
 
-     pub = NUMPAGES;
-     pus = NUMPAGES;
+     pub = numpages;
+     pus = numpages;
 }
 
 void pickrandomspot(short snum)

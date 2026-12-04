@@ -2486,8 +2486,8 @@ void cheatkeys(short snum)
             else
             {
                 if (MusicToggle) MusicPause(FALSE);
-                pub = NUMPAGES;
-                pus = NUMPAGES;
+                pub = numpages;
+                pus = numpages;
             }
         }
 
@@ -2695,7 +2695,7 @@ void cheatkeys(short snum)
 
                 if(j == SHRINKER_WEAPON && PLUTOPAK)    // JBF 20040116: so we don't select the grower with v1.3d
                 {
-                    if(screenpeek == snum) pus = NUMPAGES;
+                    if(screenpeek == snum) pus = numpages;
 
                     if( p->curr_weapon != GROW_WEAPON && p->curr_weapon != SHRINKER_WEAPON )
                     {

@@ -164,7 +164,7 @@ void setgamepalette(struct player_struct *player, unsigned char *pal, int set)
     if (!POLYMOST_RENDERMODE_POLYGL()) {
         // 8-bit mode
         setbrightness(ud.brightness>>2, pal, set);
-        //pub = pus = NUMPAGES;
+        //pub = pus = numpages;
     }
 #if USE_POLYMOST && USE_OPENGL
     else if (pal == palette || pal == waterpal || pal == slimepal) {
@@ -438,7 +438,7 @@ void adduserquote(char *daquote)
     strcpy(user_quote[0],daquote);
     buildprintf("%s\n", daquote);
     user_quote_time[0] = 180;
-    pub = NUMPAGES;
+    pub = numpages;
 }
 
 
@@ -592,8 +592,8 @@ void getpackets(void)
                 adduserquote(recbuf);
                 sound(EXITMENUSOUND);
 
-                pus = NUMPAGES;
-                pub = NUMPAGES;
+                pus = numpages;
+                pub = numpages;
 
                 break;
 
@@ -2033,8 +2033,8 @@ void FTA(short q,struct player_struct *p)
         // || q == 26 || q == 115 || q ==116 || q == 117 || q == 122 )
         {
             p->ftq = q;
-            pub = NUMPAGES;
-            pus = NUMPAGES;
+            pub = numpages;
+            pus = numpages;
             if (p == &ps[screenpeek]) buildprintf("%s\n",fta_quotes[q]);
         }
     }
@@ -2285,7 +2285,7 @@ void typemode(void)
           }
           else if(hitstate == -1)
                 ps[myconnectindex].gm &= ~(MODE_TYPE|MODE_SENDTOWHOM);
-          else pub = NUMPAGES;
+          else pub = numpages;
      }
 }
 
@@ -2634,7 +2634,7 @@ void drawbackground(void)
     }
 
     if (tilesizx[dapicnum] == 0 || tilesizy[dapicnum] == 0) {
-        pus = pub = NUMPAGES;
+        pus = pub = numpages;
         return;
     }
 
@@ -2737,7 +2737,7 @@ void drawbackground(void)
           rotatesprite(x1<<16,(y2+1)<<16,65536L,1536,VIEWBORDER+1,0,0,8+16+64+128,x1,y1,x2,y2);
      }
 
-     pus = pub = NUMPAGES;
+     pus = pub = numpages;
 }
 
 
@@ -6574,8 +6574,8 @@ if (VOLUMEALL) {
                     if ((!networkmode) && (myconnectindex != connecthead)) break; //slaves in M/S mode only send to master
                 }
 
-                pus = NUMPAGES;
-                pub = NUMPAGES;
+                pus = numpages;
+                pub = numpages;
 
                 return;
 
@@ -6601,8 +6601,8 @@ if (VOLUMEALL) {
                           }
                 }
 
-                pus = NUMPAGES;
-                pub = NUMPAGES;
+                pus = numpages;
+                pub = numpages;
 
                 return;
             }
@@ -8319,8 +8319,8 @@ int playback(void)
 
     in_menu = ps[myconnectindex].gm&MODE_MENU;
 
-    pub = NUMPAGES;
-    pus = NUMPAGES;
+    pub = numpages;
+    pus = numpages;
 
     flushperms();
 
@@ -9032,7 +9032,7 @@ char domovethings(void)
          if (user_quote_time[i])
          {
              user_quote_time[i]--;
-             if (!user_quote_time[i]) pub = NUMPAGES;
+             if (!user_quote_time[i]) pub = numpages;
          }
      if ((klabs(quotebotgoal-quotebot) <= 16) && (ud.screen_size <= 8))
          quotebot += ksgn(quotebotgoal-quotebot);
@@ -9044,8 +9044,8 @@ char domovethings(void)
         show_shareware--;
         if(show_shareware == 0)
         {
-            pus = NUMPAGES;
-            pub = NUMPAGES;
+            pus = numpages;
+            pub = numpages;
         }
     }
 
@@ -9080,8 +9080,8 @@ char domovethings(void)
           if (numplayers < 2)
               sound(GENERIC_AMBIENCE17);
 
-          pub = NUMPAGES;
-          pus = NUMPAGES;
+          pub = numpages;
+          pus = numpages;
           vscrn();
 
           sprintf(buf,"%s is history!",ud.user_name[i]);

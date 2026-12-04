@@ -2557,8 +2557,8 @@ void processinput(short snum)
         p->fta--;
         if(p->fta == 0)
         {
-            pub = NUMPAGES;
-            pus = NUMPAGES;
+            pub = numpages;
+            pus = numpages;
             p->ftq = 0;
         }
     }
@@ -2638,7 +2638,7 @@ void processinput(short snum)
                 }
 
                 p->frag_ps = snum;
-                pus = NUMPAGES;
+                pus = numpages;
             }
         }
 
