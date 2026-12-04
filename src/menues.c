@@ -235,8 +235,8 @@ int loadplayer(signed char spot)
 
     if(numplayers > 1)
     {
-        pub = NUMPAGES;
-        pus = NUMPAGES;
+        pub = numpages;
+        pus = numpages;
         vscrn();
         drawbackground();
         menutext(160,100,0,0,"LOADING...");
