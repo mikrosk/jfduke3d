@@ -421,6 +421,8 @@ void cacheit(void)
         if(gotpic[i>>3] & pow2char[i&7]) {
             if (waloff[i] == 0)
                 loadtile((short)i);
+            else
+                walock[i] = 199;    // already cached, give it the priority of a freshly loaded tile
 
             j++;
         } else continue;
