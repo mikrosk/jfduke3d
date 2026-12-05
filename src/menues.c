@@ -4014,8 +4014,9 @@ void palto(unsigned char r, unsigned char g, unsigned char b,int e)
 
     setpalettefade(r,g,b,e&127);
     if ((e&128) == 0) {
+        tc = totalclock;
         if (paletteneedsframe()) nextpage();
-        for (tc = totalclock; totalclock < tc + 4; handleevents(), getpackets() );
+        while (totalclock < tc + 4) { handleevents(); getpackets(); }
     }
 }
 
